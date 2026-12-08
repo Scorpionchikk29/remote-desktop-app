@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="RemoteDesktopAppTests" tests="8" failures="0" time="0.0403">
+  <testcase classname="rdp_common" name="CliParserValidation" time="0.0000"/>
+  <testcase classname="rdp_common" name="ConfigSaveAndLoad" time="0.0071"/>
+  <testcase classname="rdp_crypto" name="HandshakeAndAesGcmRoundtrip" time="0.0028"/>
+  <testcase classname="rdp_video" name="TileEncodingAndDeduplication" time="0.0004"/>
+  <testcase classname="rdp_input" name="MouseNormalizationAndClipboardSerialization" time="0.0000"/>
+  <testcase classname="rdp_shell" name="AnsiVt100SequenceParsing" time="0.0001"/>
+  <testcase classname="rdp_fs" name="FileTransferAndSha256Verification" time="0.0136"/>
+  <testcase classname="rdp_network" name="LoopbackTcpMultiplexerExchange" time="0.0160"/>
+</testsuite>

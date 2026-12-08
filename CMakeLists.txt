@@ -7,41 +7,41 @@ project(RemoteDesktopApp
     LANGUAGES CXX
 )
 
-# РЎС‚Р°РЅРґР°СЂС‚ C++23 Р±РµР· РЅРµСЃС‚Р°РЅРґР°СЂС‚РЅС‹С… СЂР°СЃС€РёСЂРµРЅРёР№
+# Стандарт C++23 без нестандартных расширений
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Р­РєСЃРїРѕСЂС‚ compile_commands.json РґР»СЏ IntelliSense / clangd РІ VS Code
+# Экспорт compile_commands.json для IntelliSense / clangd в VS Code
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# РћР±СЏР·Р°С‚РµР»СЊРЅС‹Рµ РѕРїСЂРµРґРµР»РµРЅРёСЏ РґР»СЏ Windows API
+# Обязательные определения для Windows API
 add_compile_definitions(
     WIN32_LEAN_AND_MEAN
     NOMINMAX
     UNICODE
     _UNICODE
-    _WIN32_WINNT=0x0A00 # Windows 10 / 11 (РЅРµРѕР±С…РѕРґРёРјРѕ РґР»СЏ ConPTY Рё DXGI)
+    _WIN32_WINNT=0x0A00 # Windows 10 / 11 (необходимо для ConPTY и DXGI)
 )
 
-# РќР°СЃС‚СЂРѕР№РєРё РєРѕРјРїРёР»СЏС‚РѕСЂР° MSVC
+# Настройки компилятора MSVC
 if(MSVC)
     add_compile_options(
-        /W4             # Р’С‹СЃРѕРєРёР№ СѓСЂРѕРІРµРЅСЊ РїСЂРµРґСѓРїСЂРµР¶РґРµРЅРёР№
-        /permissive-    # РЎС‚СЂРѕРіРѕРµ СЃРѕРѕС‚РІРµС‚СЃС‚РІРёРµ СЃС‚Р°РЅРґР°СЂС‚Сѓ C++
-        /utf-8          # РСЃС…РѕРґРЅРёРєРё Рё СЃС‚СЂРѕРєРё РІ UTF-8
-        /MP             # РњРЅРѕРіРѕРїРѕС‚РѕС‡РЅР°СЏ РєРѕРјРїРёР»СЏС†РёСЏ
+        /W4             # Высокий уровень предупреждений
+        /permissive-    # Строгое соответствие стандарту C++
+        /utf-8          # Исходники и строки в UTF-8
+        /MP             # Многопоточная компиляция
     )
 endif()
 
-# РџРѕРёСЃРє Р·Р°РІРёСЃРёРјРѕСЃС‚РµР№ РёР· vcpkg
+# Поиск зависимостей из vcpkg
 find_package(OpenSSL REQUIRED)
 find_package(zstd CONFIG REQUIRED)
 find_package(Opus CONFIG REQUIRED)
 find_package(nlohmann_json CONFIG REQUIRED)
 find_package(imgui CONFIG REQUIRED)
 
-# Р’СЃРїРѕРјРѕРіР°С‚РµР»СЊРЅР°СЏ С„СѓРЅРєС†РёСЏ РґР»СЏ СЂРµРіРёСЃС‚СЂР°С†РёРё РјРѕРґСѓР»СЏ РєР°Рє СЃС‚Р°С‚РёС‡РµСЃРєРѕР№ Р±РёР±Р»РёРѕС‚РµРєРё
+# Вспомогательная функция для регистрации модуля как статической библиотеки
 function(add_rdp_module MODULE_NAME)
     set(options "")
     set(oneValueArgs "")
@@ -60,7 +60,7 @@ function(add_rdp_module MODULE_NAME)
     endif()
 endfunction()
 
-# 1. РњРѕРґСѓР»СЊ common (РљРѕРЅС„РёРіСѓСЂР°С†РёСЏ Рё Р°СЂРіСѓРјРµРЅС‚С‹)
+# 1. Модуль common (Конфигурация и аргументы)
 add_rdp_module(rdp_common
     HEADERS
         include/rmt/common/app_context.hpp
@@ -72,7 +72,7 @@ add_rdp_module(rdp_common
     SYS_LIBS shell32 ole32
 )
 
-# 2. РњРѕРґСѓР»СЊ crypto (РЁРёС„СЂРѕРІР°РЅРёРµ Рё Р°СѓС‚РµРЅС‚РёС„РёРєР°С†РёСЏ)
+# 2. Модуль crypto (Шифрование и аутентификация)
 add_rdp_module(rdp_crypto
     HEADERS
         include/rmt/crypto/crypto_session.hpp
@@ -81,7 +81,7 @@ add_rdp_module(rdp_crypto
     DEPS rdp_common OpenSSL::Crypto
 )
 
-# 3. РњРѕРґСѓР»СЊ network (РЎРµС‚СЊ, РѕР±РЅР°СЂСѓР¶РµРЅРёРµ Рё РјСѓР»СЊС‚РёРїР»РµРєСЃРёСЂРѕРІР°РЅРёРµ)
+# 3. Модуль network (Сеть, обнаружение и мультиплексирование)
 add_rdp_module(rdp_network
     HEADERS
         include/rmt/network/tcp_transport.hpp
@@ -97,7 +97,7 @@ add_rdp_module(rdp_network
     SYS_LIBS ws2_32 iphlpapi
 )
 
-# 4. РњРѕРґСѓР»СЊ video (Р—Р°С…РІР°С‚, РєРѕРґРёСЂРѕРІР°РЅРёРµ Рё СЂРµРЅРґРµСЂРёРЅРі СЌРєСЂР°РЅР°)
+# 4. Модуль video (Захват, кодирование и рендеринг экрана)
 add_rdp_module(rdp_video
     HEADERS
         include/rmt/video/dxgi_capturer.hpp
@@ -113,7 +113,7 @@ add_rdp_module(rdp_video
     SYS_LIBS d3d11 dxgi d3dcompiler
 )
 
-# 5. РњРѕРґСѓР»СЊ audio (РџРµСЂРµРґР°С‡Р° Р·РІСѓРєР°)
+# 5. Модуль audio (Передача звука)
 add_rdp_module(rdp_audio
     HEADERS
         include/rmt/audio/wasapi_capturer.hpp
@@ -125,7 +125,7 @@ add_rdp_module(rdp_audio
     SYS_LIBS ole32 mmdevapi avrt
 )
 
-# 6. РњРѕРґСѓР»СЊ input (РЈРїСЂР°РІР»РµРЅРёРµ РІРІРѕРґРѕРј Рё Р±СѓС„РµСЂ РѕР±РјРµРЅР°)
+# 6. Модуль input (Управление вводом и буфер обмена)
 add_rdp_module(rdp_input
     HEADERS
         include/rmt/input/master_capture.hpp
@@ -141,7 +141,7 @@ add_rdp_module(rdp_input
     SYS_LIBS user32 shell32
 )
 
-# 7. РњРѕРґСѓР»СЊ shell (РЈРґР°Р»С‘РЅРЅС‹Р№ С‚РµСЂРјРёРЅР°Р»)
+# 7. Модуль shell (Удалённый терминал)
 add_rdp_module(rdp_shell
     HEADERS
         include/rmt/shell/conpty_session.hpp
@@ -155,7 +155,7 @@ add_rdp_module(rdp_shell
     SYS_LIBS kernel32
 )
 
-# 8. РњРѕРґСѓР»СЊ fs (Р¤Р°Р№Р»РѕРІС‹Р№ РјРµРЅРµРґР¶РµСЂ Рё РїРµСЂРµРґР°С‡Р° С„Р°Р№Р»РѕРІ)
+# 8. Модуль fs (Файловый менеджер и передача файлов)
 add_rdp_module(rdp_fs
     HEADERS
         include/rmt/fs/host_fs_provider.hpp
@@ -169,7 +169,7 @@ add_rdp_module(rdp_fs
     SYS_LIBS kernel32 shell32
 )
 
-# 9. РњРѕРґСѓР»СЊ app (РћСЂРєРµСЃС‚СЂР°С†РёСЏ Рё РіСЂР°С„РёС‡РµСЃРєРёР№ РёРЅС‚РµСЂС„РµР№СЃ)
+# 9. Модуль app (Оркестрация и графический интерфейс)
 add_executable(${PROJECT_NAME} WIN32
     include/rmt/app/orchestrator.hpp
     include/rmt/app/startup_menu.hpp
@@ -210,6 +210,11 @@ if(MSVC)
     target_link_options(${PROJECT_NAME} PRIVATE "/MANIFESTUAC:level='requireAdministrator' uiAccess='false'")
 endif()
 
+# 10. Модульные и интеграционные тесты
+enable_testing()
+add_subdirectory(tests)
+
+# Установка и упаковка (CPack / NSIS)
 install(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION bin)
 set(CPACK_PACKAGE_NAME "RemoteDesktopApp")
 set(CPACK_PACKAGE_VENDOR "RemoteControlCpp")
@@ -219,5 +224,4 @@ set(CPACK_NSIS_DISPLAY_NAME "Remote Desktop & Control App")
 set(CPACK_NSIS_PACKAGE_NAME "RemoteDesktopApp")
 set(CPACK_PACKAGE_EXECUTABLES "RemoteDesktopApp" "Remote Desktop & Control App")
 include(CPack)
-
 
