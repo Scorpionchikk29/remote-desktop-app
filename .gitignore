@@ -1,0 +1,83 @@
+# CMake & Ninja Build Artifacts
+build/
+out/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+install_manifest*.txt
+compile_commands.json
+CTestTestfile.cmake
+Testing/
+_CPack_Packages/
+*.ninja
+.ninja_deps
+.ninja_log
+CMakeUserPresets.json
+
+# vcpkg Dependencies
+vcpkg_installed/
+.vcpkg/
+
+# MSVC / Visual Studio / Windows Compiler
+.vs/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.dll
+*.exe
+*.idb
+*.tlog
+*.lastbuildstate
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+ipch/
+*.aps
+*.ncb
+*.opensdf
+*.sdf
+*.cachefile
+*.VC.db
+*.VC.opendb
+
+# IDE & Editors (VS Code, CLion, etc.)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# Python (для вспомогательных скриптов)
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Runtime Artifacts & Sensitive Configs
+logs/
+*.log
+imgui.ini
+config.json
+*.local.json
+
+# OS & Archives
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+*.zip
+*.7z
+*.tar.gz

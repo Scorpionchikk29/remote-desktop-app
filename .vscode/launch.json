@@ -1,0 +1,65 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug: Стартовое меню (AutoMenu)",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${command:cmake.launchTargetPath}",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "console": "integratedTerminal",
+            "preLaunchTask": "CMake: Build Debug"
+        },
+        {
+            "name": "Debug: Режим Хоста (Сервер)",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${command:cmake.launchTargetPath}",
+            "args": [
+                "--host",
+                "--port",
+                "3390",
+                "--password",
+                "dev123"
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "console": "integratedTerminal",
+            "preLaunchTask": "CMake: Build Debug"
+        },
+        {
+            "name": "Debug: Режим Клиента (Localhost)",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${command:cmake.launchTargetPath}",
+            "args": [
+                "--master",
+                "--connect",
+                "127.0.0.1",
+                "--port",
+                "3390",
+                "--password",
+                "dev123"
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "console": "integratedTerminal",
+            "preLaunchTask": "CMake: Build Debug"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Debug: Хост + Клиент одновременно",
+            "configurations": [
+                "Debug: Режим Хоста (Сервер)",
+                "Debug: Режим Клиента (Localhost)"
+            ],
+            "stopAll": true
+        }
+    ]
+}

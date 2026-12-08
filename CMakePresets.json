@@ -1,0 +1,84 @@
+﻿{
+    "version": 6,
+    "cmakeMinimumRequired": {
+      "major": 3,
+      "minor": 25,
+      "patch": 0
+    },
+    "configurePresets": [
+      {
+        "name": "windows-base",
+        "hidden": true,
+        "generator": "Ninja",
+        "binaryDir": "${sourceDir}/build/${presetName}",
+        "installDir": "${sourceDir}/out/install/${presetName}",
+        "architecture": {
+          "value": "x64",
+          "strategy": "external"
+        },
+        "toolset": {
+          "value": "host=x64",
+          "strategy": "external"
+        },
+        "cacheVariables": {
+          "CMAKE_CXX_COMPILER": "cl.exe",
+          "CMAKE_C_COMPILER": "cl.exe",
+          "CMAKE_TOOLCHAIN_FILE": {
+            "value": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+            "type": "FILEPATH"
+          },
+          "VCPKG_TARGET_TRIPLET": "x64-windows-static"
+        },
+        "condition": {
+          "type": "equals",
+          "lhs": "${hostSystemName}",
+          "rhs": "Windows"
+        }
+      },
+      {
+        "name": "windows-debug",
+        "displayName": "Windows x64 Debug (MSVC + Ninja)",
+        "description": "РћС‚Р»Р°РґРѕС‡РЅР°СЏ СЃР±РѕСЂРєР° СЃ СЃРёРјРІРѕР»Р°РјРё РѕС‚Р»Р°РґРєРё Рё РїСЂРѕРІРµСЂРєР°РјРё",
+        "inherits": "windows-base",
+        "cacheVariables": {
+          "CMAKE_BUILD_TYPE": "Debug"
+        }
+      },
+      {
+        "name": "windows-release",
+        "displayName": "Windows x64 Release (MSVC + Ninja)",
+        "description": "РћРїС‚РёРјРёР·РёСЂРѕРІР°РЅРЅР°СЏ СЂРµР»РёР·РЅР°СЏ СЃР±РѕСЂРєР°",
+        "inherits": "windows-base",
+        "cacheVariables": {
+          "CMAKE_BUILD_TYPE": "Release"
+        }
+      },
+      {
+        "name": "windows-relwithdebinfo",
+        "displayName": "Windows x64 RelWithDebInfo (MSVC + Ninja)",
+        "description": "Р РµР»РёР·РЅР°СЏ СЃР±РѕСЂРєР° СЃ РѕС‚Р»Р°РґРѕС‡РЅРѕР№ РёРЅС„РѕСЂРјР°С†РёРµР№ РґР»СЏ РїСЂРѕС„РёР»РёСЂРѕРІР°РЅРёСЏ",
+        "inherits": "windows-base",
+        "cacheVariables": {
+          "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+        }
+      }
+    ],
+    "buildPresets": [
+      {
+        "name": "build-debug",
+        "displayName": "Build Debug",
+        "configurePreset": "windows-debug"
+      },
+      {
+        "name": "build-release",
+        "displayName": "Build Release",
+        "configurePreset": "windows-release"
+      },
+      {
+        "name": "build-relwithdebinfo",
+        "displayName": "Build RelWithDebInfo",
+        "configurePreset": "windows-relwithdebinfo"
+      }
+    ]
+  }
+  

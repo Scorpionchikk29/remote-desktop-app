@@ -1,0 +1,39 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "CMake: Configure Debug",
+            "type": "cmake",
+            "command": "configure",
+            "preset": "windows-debug",
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: Build Debug",
+            "type": "cmake",
+            "command": "build",
+            "preset": "build-debug",
+            "dependsOn": "CMake: Configure Debug",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "CMake: Build Release",
+            "type": "cmake",
+            "command": "build",
+            "preset": "build-release",
+            "group": "build",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "CMake: Clean Rebuild Debug",
+            "type": "cmake",
+            "command": "cleanRebuild",
+            "preset": "build-debug",
+            "problemMatcher": "$msCompile"
+        }
+    ]
+}

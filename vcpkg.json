@@ -1,0 +1,29 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "remote-desktop-app",
+  "version": "0.1.0",
+  "builtin-baseline": "4df6f5133a8729739a1d0f4670184c94b0503699",
+  "description": "Windows Remote Desktop & Control Application (C++23)",
+  "dependencies": [
+    {
+      "name": "openssl",
+      "features": []
+    },
+    {
+      "name": "zstd"
+    },
+    {
+      "name": "opus"
+    },
+    {
+      "name": "nlohmann-json"
+    },
+    {
+      "name": "imgui",
+      "features": [
+        "win32-binding",
+        "dx11-binding"
+      ]
+    }
+  ]
+}
