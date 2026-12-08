@@ -143,24 +143,44 @@ remote-control-cpp/
 2. **Убедитесь, что переменная `VCPKG_ROOT` задана:**
 
     ```powershell
-    $env:VCPKG_ROOT = "C:\cpkg"
+    $env:VCPKG_ROOT = "C:\vcpkg"
     ```
 
-3. **Сконфигурируйте и соберите проект с помощью встроенных пресетов CMake** (из _Developer PowerShell for VS 2022_):
+3. **Сборка исполняемого файла (`RemoteDesktopApp.exe`):**
+
+    - **Вариант А — из _Developer PowerShell for VS 2022_:**
+
+      ```powershell
+      # Релизная сборка
+      cmake --preset windows-release
+      cmake --build --preset build-release
+
+      # Отладочная сборка (опционально)
+      cmake --preset windows-debug
+      cmake --build --preset build-debug
+      ```
+
+    - **Вариант Б — из обычного PowerShell** (с автоматической инициализацией окружения MSVC x64 и Ninja):
+
+      ```powershell
+      $env:VCPKG_ROOT = "C:\vcpkg"
+      cmd.exe /c '"C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat" && cmake --preset windows-release && cmake --build --preset build-release'
+      ```
+
+    > Если каталог `build\vcpkg_static` уже был скомпилирован ранее, добавьте флаг `-DVCPKG_INSTALLED_DIR=build/vcpkg_static` при вызове `cmake --preset windows-release`, чтобы не пересобирать зависимости заново.
+
+    Готовый исполняемый файл появится по пути `build\windows-release\RemoteDesktopApp.exe`.
+
+4. **Сборка установочного пакета (Installer / NSIS):**
+
+    После успешной релизной сборки перейдите в каталог `build\windows-release` и запустите `cpack` (требуется установленный [NSIS](https://sourceforge.io)):
 
     ```powershell
-    # Релизная сборка
-    cmake --preset windows-release
-    cmake --build --preset build-release
-
-    # Отладочная сборка (опционально)
-    cmake --preset windows-debug
-    cmake --build --preset build-debug
+    cd build\windows-release
+    cpack -G NSIS
     ```
 
-4. **Результат сборки:**
-   Исполняемый файл `RemoteDesktopApp.exe` будет создан в директории `build/windows-release/`.
-   Для создания установочного пакета (NSIS) можно воспользоваться `cpack` из директории сборки.
+    Установочный файл `RemoteDesktopApp-0.1.0-win64.exe` будет создан в директории `build\windows-release\`.
 
 ---
 
